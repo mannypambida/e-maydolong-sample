@@ -1,0 +1,25 @@
+{
+  "pages": 65,
+  "headings": {
+    "left": [
+      "TRANSPARENCY SEAL",
+      "FREEDOM OF INFORMATION",
+      "FULL DISCLOSURE POLICY",
+      "BIDS & AWARDS"
+    ],
+    "right": [
+      "EMERGENCY ASSISTANCE",
+      "QUICK LINKS",
+      "CONTACT THE MUNICIPALITY"
+    ]
+  },
+  "localLinksChecked": 17,
+  "allLocalLinksHTTP200": true,
+  "fullRowClickPassed": true,
+  "mobileWidths": [
+    390,
+    320
+  ],
+  "mobileContentFirst": true,
+  "errors": []
+}

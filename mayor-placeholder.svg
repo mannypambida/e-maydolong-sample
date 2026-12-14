@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" width="360" height="440" role="img" aria-label="Municipal Mayor Portrait Placeholder">
+  <rect width="360" height="440" fill="#d9dfe6"/>
+  <circle cx="180" cy="155" r="68" fill="#8b9bb0"/>
+  <path d="M55 440c8-96 60-148 125-148s117 52 125 148z" fill="#647790"/>
+  <text x="180" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#ffffff" font-weight="bold">MAYOR PHOTO</text>
+</svg>

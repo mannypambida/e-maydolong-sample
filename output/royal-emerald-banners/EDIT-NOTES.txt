@@ -1,0 +1,42 @@
+MAYDOLONG WEBSITE BANNERS
+
+Final slider exports: 1920 x 460 pixels, JPG and PNG.
+JPG files are optimized website copies; PNG files are lossless exports.
+Original sample files and all WordPress files were left untouched.
+The enhanced-masters folder preserves the full generated compositions.
+
+Method: built-in image_gen image-editing tool, followed by proportional
+cropping and resizing with Windows System.Drawing to obtain exact pixel
+dimensions. No nonuniform stretching was used. Credits that fell outside
+the final crop were retained as relocated text in the finished image.
+
+These are AI-enhanced panoramic interpretations of the supplied photos.
+Outpainted scenery is generated and should not be treated as a verified
+photographic record of the location. Compare with the original photos
+before choosing images for publication.
+
+Header background recommendation: prepare a separate 1920 x 240 pixel
+source image and let the existing theme control the displayed masthead
+height. This is a design recommendation, not a verified GWTD requirement.
+The river/palms image is a suitable source for a subdued emerald header.
+
+COMMON IMAGE-EDIT PROMPT
+
+Edit the specified uploaded reference photo into a polished tourism website slider photograph. Output exactly 1920 pixels wide by 460 pixels high (very wide 96:23 banner), with an opaque photographic background. Improve exposure, natural color balance, detail and mild denoising; avoid oversharpening and HDR halos. Keep a realistic documentary photographic appearance and retain the identity and arrangement of the real landmark. Reframe and conservatively outpaint the surrounding scenery to achieve the wide aspect ratio rather than stretching the photo. Do not invent additional landmarks, buildings, attractions, signage or people. Preserve any visible existing photographer credit/watermark and location caption within the final canvas, relocating the credit to an unobtrusive corner if necessary. Do not add new promotional text or logos. The five user photos are ordered: 1 waterfall, 2 beach huts, 3 aerial sunset town, 4 tropical river and palms, 5 multicolored Maydolong waterfront sign. Use ONLY the requested photo as the edit target; other photos are context only.
+
+INDIVIDUAL TARGET PROMPTS
+
+waterfall:
+Target photo 1: the portrait waterfall in a rocky forest gorge. Keep the distinctive waterfall and central rock formation intact and prominent, with full falling water visible; expand the rocky forest setting horizontally. Avoid turning the waterfall into a different attraction.
+
+menasnge-beach:
+Target photo 2: the beach huts photograph bearing CM-Photos and MENASNGE BEACH / Maydolong E. Samar credits. Keep the existing huts and shoreline recognizable, balance the dark foreground and bright cloudy sky, and preserve the credit/location wording. Recompose conservatively to a panoramic beach banner.
+
+aerial-sunset:
+Target photo 3: the coastal town aerial at golden sunset, with the existing Jayson Ambida photographer credit. Preserve the coastline, settlement and sunset sun location. Lift crushed shadows gently and keep sunset colors realistic. Reframe with coast and town still clearly visible and retain the existing credit.
+
+tropical-river:
+Target photo 4: the clear tropical river with coconut palms and a small thatched shelter. Preserve the river perspective, banks, palm arrangement and existing small figures; extend surrounding palms and water conservatively on the sides to make a peaceful panorama. Natural emerald water, realistic clean detail.
+
+maydolong-waterfront:
+Target photo 5: the multicolored Maydolong sign beside the waterfront promenade at sunset. Preserve the sign's exact spelling Maydolong and all existing letter colors, retain the promenade and sea, and preserve the visible photographer credit. Make the sign legible and the exposure balanced without changing its real construction.

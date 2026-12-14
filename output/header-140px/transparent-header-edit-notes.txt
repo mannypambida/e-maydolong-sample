@@ -1,0 +1,7 @@
+Method: built-in image_gen background extraction, followed by alpha-preserving canvas trimming and proportional export with Windows System.Drawing.
+Final output: maanyag-maydolong-header-1120x140-transparent.png
+Dimensions: 1120 x 140 pixels. Format: RGBA PNG with verified transparent pixels.
+The emerald preview is a separate inspection image and is not the transparent download.
+
+Image-edit prompt:
+Background extraction only. Edit this existing emerald-and-gold masthead artwork into a genuinely transparent PNG overlay. Remove the dark emerald/green base background throughout all five scenic panels, including the dark sky/water/background fills, making those areas transparent. Preserve the existing gold border, gold fine linework of the waterfall, palms, aerial town, promenade and beach huts, and the exact ornate gold lettering 'Maanyag Maydolong'. Keep the complete frame, exact five-panel horizontal arrangement and all original gold details, with clean antialiased alpha edges. Preserve the source's very wide 8:1 aspect ratio; final target is 1120 pixels wide by 140 pixels high. No cropping of artwork or lettering, no new design, no extra words, no new objects, no shadows or solid background. Use true alpha transparency, not a checkerboard or white background drawn into the image. This asset will be placed over a separately controlled emerald website header background.

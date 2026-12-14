@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f5132">
+  <meta name="description" content="Frame your photos, choose exact banner dimensions, and place beautiful text. A private, browser-local image editor.">
+  <title>Emerald Banner Studio</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 6"/></symbol>
+    <symbol id="i-canvas" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 2v6M16 16v6M2 10h6m8 4h6"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 16v5h16v-5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 5M3 10h11a6 6 0 0 1 0 12"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 4 6 6-6 5m6-5H10a6 6 0 0 0 0 12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v14h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <header class="app-header">
+    <a class="brand" href="./" aria-label="Emerald Banner Studio home"><span class="brand-mark"><svg><use href="#i-canvas"/></svg></span><span>Emerald <strong>Studio</strong><small>THE BANNER WORKSPACE</small></span></a>
+    <div class="document-name"><span class="document-dot"></span><span>Untitled banner</span><span class="local-badge">On your device</span></div>
+    <div class="header-actions"><div class="history-buttons"><button class="icon-button" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg><use href="#i-undo"/></svg></button><button class="icon-button" id="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled><svg><use href="#i-redo"/></svg></button></div><button class="button primary" id="export-open"><svg><use href="#i-download"/></svg>Export image</button></div>
+  </header>
+  <main class="editor-layout">
+    <aside class="tool-panel" aria-label="Image editor controls">
+      <div class="panel-intro"><span class="eyebrow">MAKE IT YOURS</span><h1>A canvas for your story.</h1><p>One photo. Just the right words.</p></div>
+      <div class="tool-tabs" role="tablist" aria-label="Editing tools">
+        <button id="tab-canvas" role="tab" aria-selected="true" aria-controls="panel-canvas" data-tab="canvas"><svg><use href="#i-canvas"/></svg>Canvas</button>
+        <button id="tab-image" role="tab" aria-selected="false" aria-controls="panel-image" data-tab="image" tabindex="-1"><svg><use href="#i-image"/></svg>Image</button>
+        <button id="tab-text" role="tab" aria-selected="false" aria-controls="panel-text" data-tab="text" tabindex="-1"><svg><use href="#i-type"/></svg>Text</button>
+      </div>
+      <section id="panel-canvas" class="tool-content" role="tabpanel" aria-labelledby="tab-canvas">
+        <div class="section-heading"><h2>Canvas size</h2><span>Pixels</span></div>
+        <label for="preset">Start with a size</label>
+        <select id="preset"><option value="1920,240">Website header · 1920 × 240</option><option value="1920,460">Full-width slider · 1920 × 460</option><option value="1120,140">Slim header · 1120 × 140</option><option value="1920,140">Wide slim header · 1920 × 140</option><option value="1080,1080">Square · 1080 × 1080</option><option value="1080,1350">Portrait · 1080 × 1350</option><option value="custom">Custom dimensions</option></select>
+        <div class="field-pair dimensions"><label>Width<input id="canvas-width" type="number" min="32" max="8192" step="1" value="1920" inputmode="numeric"></label><span class="times">×</span><label>Height<input id="canvas-height" type="number" min="32" max="8192" step="1" value="240" inputmode="numeric"></label></div>
+        <label class="checkbox-row"><input id="lock-ratio" type="checkbox">Keep current proportions</label>
+        <p class="field-help">The download uses these exact dimensions. Maximum 32 megapixels.</p>
+        <div class="divider"></div>
+        <div class="section-heading"><h2>Background</h2></div>
+        <label class="color-field" for="background-color"><input id="background-color" type="color" value="#0f5132"><span>Canvas color<strong id="background-value">#0F5132</strong></span></label>
+        <label class="checkbox-row"><input id="transparent-background" type="checkbox">Transparent canvas background</label>
+        <p class="field-help">Transparency applies to empty canvas space. It does not remove a photo’s background.</p>
+        <div class="palette" aria-label="Canvas color presets"><button style="--swatch:#0f5132" data-background="#0f5132" title="Royal emerald" aria-label="Royal emerald background"></button><button style="--swatch:#198754" data-background="#198754" title="Emerald" aria-label="Emerald background"></button><button style="--swatch:#f1c40f" data-background="#f1c40f" title="Gold" aria-label="Gold background"></button><button style="--swatch:#ffffff" data-background="#ffffff" title="White" aria-label="White background"></button><button style="--swatch:#162b24" data-background="#162b24" title="Forest" aria-label="Forest background"></button></div>
+        <div class="tip-card"><span class="tip-symbol">✦</span><div><strong>Made for your website</strong><p>Try 1920 × 460 for a slider, or 1120 × 140 for a slim header.</p></div></div>
+      </section>
+      <section id="panel-image" class="tool-content" role="tabpanel" aria-labelledby="tab-image" hidden>
+        <div class="section-heading"><h2>Your image</h2></div>
+        <button class="upload-card" id="upload-button"><span class="upload-icon"><svg><use href="#i-upload"/></svg></span><strong>Upload an image</strong><span>or drop one onto the canvas</span><small>JPG, PNG, WebP, AVIF · up to 40 MB</small></button>
+        <input id="image-upload" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+        <div class="image-file" id="image-file"><svg><use href="#i-image"/></svg><span id="image-file-name">Maydolong panorama</span><button class="icon-button small" id="remove-image" title="Remove background image" aria-label="Remove background image"><svg><use href="#i-trash"/></svg></button></div>
+        <div class="divider"></div>
+        <div class="section-heading"><h2>Photo framing</h2></div>
+        <label for="image-fit">Fit on canvas</label><select id="image-fit"><option value="cover">Fill canvas (crop edges)</option><option value="contain">Fit whole image</option><option value="stretch">Stretch to dimensions</option></select>
+        <div class="range-heading"><label for="image-zoom">Zoom</label><output id="image-zoom-value">100%</output></div><input id="image-zoom" type="range" min="100" max="300" value="100" step="1">
+        <div class="range-heading"><label for="image-x">Horizontal position</label><output id="image-x-value">50%</output></div><input id="image-x" type="range" min="0" max="100" value="50">
+        <div class="range-heading"><label for="image-y">Vertical position</label><output id="image-y-value">50%</output></div><input id="image-y" type="range" min="0" max="100" value="50">
+        <button class="button secondary full" id="center-image"><svg><use href="#i-move"/></svg>Reset photo framing</button>
+        <p class="field-help">While the Image tool is open, drag on the canvas to adjust the crop. Your photo’s colors are preserved.</p>
+      </section>
+      <section id="panel-text" class="tool-content" role="tabpanel" aria-labelledby="tab-text" hidden>
+        <div class="section-heading"><h2>Text layers</h2><button class="text-button" id="add-text"><svg><use href="#i-plus"/></svg>Add text</button></div>
+        <div id="text-empty" hidden><p>Select a text layer or add your first one.</p></div>
+        <div id="text-settings">
+          <label for="text-content">Your words</label><textarea id="text-content" rows="3" maxlength="1000" placeholder="Write something worth seeing…">Maanyag Maydolong</textarea>
+          <label for="text-font">Typeface</label><select id="text-font"><option value="Georgia">Georgia · elegant serif</option><option value="Palatino Linotype">Palatino · classic serif</option><option value="Arial">Arial · clean sans serif</option><option value="Verdana">Verdana · readable sans serif</option><option value="Times New Roman">Times New Roman · traditional</option><option value="Courier New">Courier New · monospaced</option></select>
+          <div class="field-pair"><label>Font size (px)<input id="text-size" type="number" min="6" max="2000" value="64"></label><label>Color<input id="text-color" class="color-input" type="color" value="#e7d19b"></label></div>
+          <div class="format-row"><button class="format-button" id="text-bold" aria-label="Bold text" aria-pressed="false"><strong>B</strong></button><button class="format-button italic" id="text-italic" aria-label="Italic text" aria-pressed="true">I</button><span class="format-separator"></span><button class="format-button" data-align="left" aria-label="Align text left" aria-pressed="false">☰<span class="sr-only">Left</span></button><button class="format-button" data-align="center" aria-label="Align text center" aria-pressed="true">≡<span class="sr-only">Center</span></button><button class="format-button" data-align="right" aria-label="Align text right" aria-pressed="false">☰<span class="sr-only">Right</span></button></div>
+          <label class="checkbox-row"><input id="text-shadow" type="checkbox" checked>Soft shadow for readability</label>
+          <div class="divider"></div>
+          <div class="section-heading"><h2>Position</h2><span>Drag to fine-tune</span></div>
+          <div class="field-pair"><label>Horizontal (%)<input id="text-x" type="number" min="0" max="100" step="0.1" value="74"></label><label>Vertical (%)<input id="text-y" type="number" min="0" max="100" step="0.1" value="50"></label></div>
+          <div class="position-grid" aria-label="Text position presets"><button data-position="12,18" aria-label="Place text top left">↖</button><button data-position="50,18" aria-label="Place text top center">↑</button><button data-position="88,18" aria-label="Place text top right">↗</button><button data-position="12,50" aria-label="Place text middle left">←</button><button data-position="50,50" aria-label="Place text center">·</button><button data-position="88,50" aria-label="Place text middle right">→</button><button data-position="12,82" aria-label="Place text bottom left">↙</button><button data-position="50,82" aria-label="Place text bottom center">↓</button><button data-position="88,82" aria-label="Place text bottom right">↘</button></div>
+          <p class="field-help">Arrow keys move the selected text by 1 px when the canvas is focused. Hold Shift for 10 px.</p>
+          <div class="field-pair text-actions"><button class="button secondary" id="duplicate-text"><svg><use href="#i-copy"/></svg>Duplicate</button><button class="button secondary danger" id="delete-text"><svg><use href="#i-trash"/></svg>Delete</button></div>
+        </div>
+      </section>
+      <div class="panel-footer"><svg><use href="#i-check"/></svg>No uploads to a server. No color filters.</div>
+    </aside>
+    <section class="workspace" aria-label="Banner preview">
+      <div class="workspace-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Make a good first impression.</h2></div><button class="button secondary compact" id="replace-image"><svg><use href="#i-upload"/></svg>Upload image</button></div>
+      <div class="canvas-toolbar"><div><span class="canvas-tab">Untitled banner</span><span class="dimension-badge" id="dimensions-badge">1920 × 240 px</span></div><span class="preview-scale" id="preview-scale">Fit to view</span></div>
+      <div class="preview-stage" id="preview-stage">
+        <div class="drop-overlay" id="drop-overlay" hidden><svg><use href="#i-upload"/></svg><strong>Drop your next great image here</strong></div>
+        <div class="canvas-wrap" id="canvas-wrap"><canvas id="preview" width="1920" height="240" tabindex="0" aria-label="Editable banner. Drag text to reposition it. Open the Image tool to drag the background photo."></canvas></div>
+        <div class="canvas-caption"><span id="canvas-hint"><svg><use href="#i-move"/></svg>Click text to select it. Drag to make it yours.</span></div>
+      </div>
+      <div class="workspace-bottom"><span><span class="emerald-dot"></span><span id="canvas-summary">1920 × 240 px · Header</span></span><button class="text-button" id="reset-project">Start fresh</button></div>
+      <div class="workflow-guide"><div><span class="guide-icon"><svg><use href="#i-image"/></svg></span><strong>Bring your image</strong><p>Upload a photo or a finished background.</p></div><div><span class="guide-icon"><svg><use href="#i-canvas"/></svg></span><strong>Find the right frame</strong><p>Set dimensions. Keep what matters.</p></div><div><span class="guide-icon"><svg><use href="#i-type"/></svg></span><strong>Put words in place</strong><p>Add text, then drag it into position.</p></div></div>
+      <p class="baked-note">Working with an existing banner? Lettering already inside the image stays part of the image. Use a background without lettering to position all text freely.</p>
+    </section>
+    <aside class="layers-panel" aria-label="Layers and editing tips">
+      <div class="section-heading"><h2>Layers</h2><span id="layer-count">2</span></div><p class="field-help">Top layers appear in front.</p><div id="layers-list" class="layers-list"></div>
+      <div class="layers-bottom"><span class="eyebrow">THE EMERALD EDIT</span><h3>Let the place<br>speak for itself.</h3><p>Give your photo room to breathe. Place text where the image is quiet.</p><div class="brand-swatches"><i></i><i></i><i></i></div><small>Royal emerald & warm gold</small></div>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="export-dialog"><form method="dialog" class="export-dialog-content"><div class="dialog-heading"><div><span class="eyebrow">READY WHEN YOU ARE</span><h2>Take your banner with you.</h2></div><button class="icon-button" aria-label="Close export dialog"><svg><use href="#i-close"/></svg></button></div><p id="export-summary">1920 × 240 pixels</p><label for="export-name">File name</label><input id="export-name" type="text" value="maydolong-banner" maxlength="100"><label for="export-format">File format</label><select id="export-format"><option value="png">PNG · best for text and transparency</option><option value="jpeg">JPG · smaller file for website photos</option></select><div id="quality-control" hidden><div class="range-heading"><label for="export-quality">JPG quality</label><output id="export-quality-value">92%</output></div><input id="export-quality" type="range" min="30" max="100" value="92"><p class="field-help">JPG fills transparent space with your chosen canvas color.</p></div><p class="export-note">Full resolution. No selection outlines. No watermarks.</p><button type="button" class="button primary full" id="download-image"><svg><use href="#i-download"/></svg><span>Download PNG</span></button></form></dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>
